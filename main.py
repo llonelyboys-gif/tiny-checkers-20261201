@@ -14,9 +14,9 @@ for s in range(32):
  r,c=R[s];e=4 if 2<=c<=5 and 2<=r<=5 else 0
  V[3][s]=100+A[r]+e+(6 if r==0 else 0)
  V[1][s]=-(100+A[7-r]+e+(6 if r==7 else 0))
- V[4][s]=250+(3 if e else 0)
- V[0][s]=-(250+(3 if e else 0))
-N=0;Z=0;Y=12000;T={}
+ V[4][s]=300+(3 if e else 0)
+ V[0][s]=-(300+(3 if e else 0))
+N=0;Z=0;Y=24000;T={}
 class X(Exception):pass
 def C(b,s,p,w,a,t,o):
  for d in(B[s] if abs(p)==2 else B[s][:2] if w>0 else B[s][2:]):
