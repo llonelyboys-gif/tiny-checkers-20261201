@@ -19,7 +19,7 @@ for s in range(32):
 N=0;Z=0;Y=12000;T={}
 class X(Exception):pass
 def C(b,s,p,w,a,t,o):
- for d in B[s]:
+ for d in(B[s] if abs(p)==2 else B[s][:2] if w>0 else B[s][2:]):
   if d:
    x,y=d
    if y is not None and b[x]*w<0 and b[y]==0:
