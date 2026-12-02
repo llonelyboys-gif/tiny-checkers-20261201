@@ -8,7 +8,7 @@ for s in range(32):
   x,y=r+a,c+e;X,Y=r+2*a,c+2*e
   d.append((x*4+y//2,X*4+Y//2 if 0<=X<8 and 0<=Y<8 else None))if 0<=x<8 and 0<=y<8 else d.append(None)
  B.append(d)
-A=[0,3,7,13,21,31,44,60]
+A=[0,1,2,3,5,7,10,14]
 V=[[0]*32 for _ in range(5)]
 for s in range(32):
  r,c=R[s];e=4 if 2<=c<=5 and 2<=r<=5 else 0
@@ -16,7 +16,7 @@ for s in range(32):
  V[1][s]=-(100+A[7-r]+e+(6 if r==7 else 0))
  V[4][s]=300+(3 if e else 0)
  V[0][s]=-(300+(3 if e else 0))
-N=0;Z=0;Y=24000;T={}
+N=0;Y=24000;T={};I=[0]*1024;L=[0]*64
 class X(Exception):pass
 def C(b,s,p,w,a,t,o):
  for d in(B[s] if abs(p)==2 else B[s][:2] if w>0 else B[s][2:]):
@@ -61,19 +61,19 @@ def E(b):
   if p:s+=V[p+2][i]
  return s
 def H(b,w):
- for s in range(32):
-  p=b[s]
+ for s,p in enumerate(b):
   if p*w>0:
    for d in(B[s] if abs(p)==2 else B[s][:2] if w>0 else B[s][2:]):
     if d and b[d[0]]==0:return 1
  return 0
-def O(m,b,w,t):
+def O(m,b,w,t,p):
  def k(x):
-  a,y=x;v=0
+  a,y=x;v=I[a[0]*32+a[-1]]//32
   if y:v+=1000+sum(100 if abs(b[q])==1 else 250 for q in y)
   e=a[-1]
   if abs(b[a[0]])==1 and((w>0 and R[e][0]==7)or(w<0 and R[e][0]==0)):v+=500
   if t is not None and x==t:v+=10000
+  if L[p]==a[0]*32+e:v+=2000
   return -v
  return sorted(m,key=k)
 def Q(b,w,a,e,p):
@@ -84,7 +84,7 @@ def Q(b,w,a,e,p):
  if not c:
   if H(b,w):return w*E(b)
   return -100000+p
- for m in O(c,b,w,None):
+ for m in O(c,b,w,None,p):
   z=D(b,m,w);v=-Q(b,-w,-e,-a,p+1);K(b,m,w,z)
   if v>a:
    a=v
@@ -103,27 +103,28 @@ def S(b,w,d,a,e,p):
  m=G(b,w)
  if not m:return -100000+p
  if d<=0:return Q(b,w,a,e,p)
- m=O(m,b,w,t);x=-1000000;j=m[0];a0=a
+ m=O(m,b,w,t,p);x=-1000000;j=m[0];a0=a
  for q in m:
   z=D(b,q,w);v=-S(b,-w,d-1,-e,-a,p+1);K(b,q,w,z)
   if v>x:x=v;j=q
   if x>a:a=x
   if a>=e:break
+ if a>=e and not q[1]:I[q[0][0]*32+q[0][-1]]+=d*d;L[p]=q[0][0]*32+q[0][-1]
  if len(T)>150000:T.clear()
  T[k]=(d,x,1 if a>=e else 0 if x>a0 else 2,j)
  return x
 def M(b,w):
- global N,Z
+ global N
  m=G(b,w)
  if len(m)==1:return m[0]
  r=m[0];N=0
  for d in range(1,13):
   try:
    s=[];a=-1000000
-   for q in O(m,b,w,None):
+   for q in O(m,b,w,None,0):
     z=D(b,q,w);v=-S(b,-w,d-1,-1000000,-a,1);K(b,q,w,z);s.append((v,q))
     if v>a:a=v
-   s.sort(key=lambda t:-t[0]);r=s[0][1];m=[q for _,q in s];Z=d
+   s.sort(key=lambda t:-t[0]);r=s[0][1];m=[q for _,q in s]
   except X:break
  return r
 def n(s):
